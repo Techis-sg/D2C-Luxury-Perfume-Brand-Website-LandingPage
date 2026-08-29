@@ -1,0 +1,6 @@
+{
+  "name": "AURA NOIR — Maison de Haute Parfumerie",
+  "description": "Award-caliber editorial fragrance experience. Atmospheric olfactory storytelling, 3D interactive bottle showcase, scroll-pinned scent notes pyramid, and intuitive discovery quiz.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
