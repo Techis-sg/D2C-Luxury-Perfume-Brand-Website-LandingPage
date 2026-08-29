@@ -13,6 +13,16 @@ export interface ScentNote {
   iconName: string;
   tag: string;
   accentHue: string;
+  bgGradient: string;
+  sensoryImage: string;
+}
+
+export interface FragranceSizeOption {
+  size: '50ml' | '100ml' | '10ml Travel' | 'Sample Set';
+  label: string;
+  priceNum: number;
+  priceFormatted: string;
+  stockStatus: string;
 }
 
 export interface FragranceProfile {
@@ -24,16 +34,37 @@ export interface FragranceProfile {
   concentration: string;
   volume: string;
   price: string;
+  priceNum: number;
+  sizes: FragranceSizeOption[];
   sillage: 'Intimate' | 'Moderate' | 'Magnetic Halo' | 'Profound Extrait';
   longevityHours: number;
   description: string;
+  storySnippet: string;
   topNotes: string[];
   heartNotes: string[];
   baseNotes: string[];
   primaryAccord: string;
   distillationYear: string;
-  bottleColor: string;
+  bottleColor: string; // Hex for 3D liquid
+  gradientTheme: string; // Tailwind background gradient class
+  lightThemeBadgeBg: string;
   ambientVibe: string;
+  badge?: string;
+  rating: number;
+  reviewCount: number;
+  heroImage: string;
+}
+
+export interface CartItem {
+  id: string; // unique item id (fragranceId-size-engraving)
+  fragranceId: string;
+  name: string;
+  subtitle: string;
+  size: string;
+  priceNum: number;
+  quantity: number;
+  bottleColor: string;
+  engraving?: string;
 }
 
 export interface BottleCallout {
@@ -44,6 +75,7 @@ export interface BottleCallout {
   origin: string;
   description: string;
   position: 'left' | 'right';
+  badge: string;
 }
 
 export interface BentoBoxItem {
@@ -56,6 +88,7 @@ export interface BentoBoxItem {
   gridSpan: string; // Tailwind class
   detailKey: string;
   badge?: string;
+  highlightValue: string;
 }
 
 export interface ReviewItem {
@@ -68,6 +101,7 @@ export interface ReviewItem {
   rating: number;
   longevityVerdict: string;
   date: string;
+  avatarBg: string;
 }
 
 export interface QuizQuestion {
@@ -93,3 +127,4 @@ export interface QuizResult {
   recommendedRitual: string;
   suggestedNotes: string[];
 }
+

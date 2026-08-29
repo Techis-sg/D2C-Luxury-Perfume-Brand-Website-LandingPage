@@ -1,152 +1,327 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, ArrowRight, ShieldCheck, Droplet, Star, Compass } from 'lucide-react';
+import { Sparkles, ArrowRight, ShieldCheck, Droplet, Star, ShoppingBag, Eye, Award, Check } from 'lucide-react';
 import { LiquidHeroCanvas } from './LiquidHeroCanvas';
-import { MASTER_FRAGRANCE } from '../data/fragranceData';
+import { FRAGRANCE_PROFILES } from '../data/fragranceData';
+import { FragranceProfile } from '../types';
 
 interface HeroSectionProps {
   onOpenQuiz: () => void;
+  onAddToCart: (fragrance: FragranceProfile, size?: string) => void;
+  onSelectFragrance: (fragrance: FragranceProfile) => void;
+  currentFragrance: FragranceProfile;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenQuiz }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenQuiz,
+  onAddToCart,
+  onSelectFragrance,
+  currentFragrance,
+}) => {
+  const [addedAnimation, setAddedAnimation] = useState(false);
+
+  const handleAddHeroItem = () => {
+    onAddToCart(currentFragrance, '100ml');
+    setAddedAnimation(true);
+    setTimeout(() => setAddedAnimation(false), 2000);
+  };
+
+  const scrollToAtelier = () => {
+    const el = document.getElementById('product-showcase-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-between pt-32 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden"
+      className="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#FAF8F5]"
       id="hero-fragrance-section"
     >
-      {/* Full-bleed procedural swirling dark amber liquid simulation */}
+      {/* Sunlit organic fluid canvas background */}
       <LiquidHeroCanvas />
 
-      {/* Film grain noise overlay */}
-      <div className="absolute inset-0 pointer-events-none film-grain z-10" />
-
-      {/* Dramatic cinematic spotlight beam */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 amber-beam pointer-events-none z-10" />
+      {/* Subtle Luxury Pattern Mesh */}
+      <div className="absolute inset-0 bg-radial from-transparent via-[#FAF8F5]/40 to-[#FAF8F5] pointer-events-none z-10" />
 
       {/* Top Editorial Monogram & Micro Badging */}
-      <div className="max-w-7xl mx-auto w-full relative z-20 pt-4">
+      <div className="max-w-7xl mx-auto w-full relative z-20 pt-2">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4 text-xs font-mono tracking-widest text-white/50"
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E0D5] pb-3 text-xs tracking-wider text-[#6B6358]"
         >
           <div className="flex items-center gap-3">
-            <span className="h-[1px] w-10 bg-[#BC9B6A]" />
-            <span className="text-[10px] uppercase tracking-[0.4em] text-[#BC9B6A]">
-              N° 004 — NOCTURNE ROYALE
+            <span className="h-[1px] w-8 bg-[#C9A86A]" />
+            <span className="text-[10px] uppercase font-bold tracking-[0.3em] text-[#9F7E44]">
+              {currentFragrance.editionNumber} — {currentFragrance.archetype}
             </span>
             <span className="opacity-40">·</span>
-            <span className="text-[10px] tracking-[0.2em] text-white/40 uppercase">32% EXTRAIT</span>
+            <span className="text-[10px] tracking-[0.15em] text-[#8C827A] uppercase font-mono font-medium">
+              32% PURE EXTRAIT DE PARFUM
+            </span>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden sm:inline text-white/40 text-[10px] tracking-widest">
-              ORIGIN: GRASSE & CALABRIA
+            <span className="hidden sm:inline text-[#8C827A] text-[10px] uppercase tracking-widest font-mono">
+              ORIGIN: GRASSE, FRANCE
             </span>
-            <span className="text-[#BC9B6A] flex items-center gap-1.5 text-[11px] font-semibold tracking-wider">
-              <Star className="w-3.5 h-3.5 fill-[#BC9B6A]" />
-              <span>4.98 / 5.0 (14,800+ COLLECTORS)</span>
+            <span className="text-[#9F7E44] flex items-center gap-1.5 text-xs font-semibold">
+              <Star className="w-3.5 h-3.5 fill-[#C9A86A] text-[#C9A86A]" />
+              <span className="font-mono">4.98 / 5.0 (18,400+ Collectors)</span>
             </span>
           </div>
         </motion.div>
       </div>
 
-      {/* Central Headline Display */}
-      <div className="max-w-5xl mx-auto w-full text-center relative z-20 my-auto py-12">
-        {/* Subtle Eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-[10px] font-mono tracking-[0.35em] text-[#BC9B6A] uppercase mb-8 backdrop-blur-md"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#BC9B6A] animate-pulse" />
-          <span>Haute Parfumerie for Solitary Minds</span>
-        </motion.div>
+      {/* Main Hero Showcase Grid */}
+      <div className="max-w-7xl mx-auto w-full relative z-20 my-auto py-6 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        {/* Left Column: Storytelling Headline & High-Converting Value Proposition */}
+        <div className="lg:col-span-7 space-y-6 text-left">
+          {/* Scent Sub-badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#E8DCC8] shadow-xs text-[11px] font-semibold tracking-wider text-[#9F7E44] uppercase"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#E29578] animate-pulse" />
+            <span>Artisanal Harvest 2026 · Hand-Bottled in Grasse</span>
+          </motion.div>
 
-        {/* Master Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-[104px] text-[#F0F0F0] font-normal tracking-[-0.02em] leading-[0.92] text-balance mb-8 drop-shadow-2xl"
-        >
-          BORN IN OBSCURITY.<br />
-          <span className="italic text-[#BC9B6A]">DISTILLED FOR ETERNITY.</span>
-        </motion.h1>
+          {/* Master Display Typography */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3 }}
+            className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[76px] text-[#1C1917] font-bold tracking-[-0.03em] leading-[1.02]"
+          >
+            Liquid Poetry.<br />
+            <span className="italic font-normal bg-gradient-to-r from-[#9F7E44] via-[#C9A86A] to-[#8C6228] bg-clip-text text-transparent">
+              Distilled from Sunlit Petals.
+            </span>
+          </motion.h1>
 
-        {/* Value Proposition & Answering What / Who / Why in 5 seconds */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="max-w-2xl mx-auto text-sm sm:text-base text-white/50 font-sans leading-relaxed text-pretty mb-10"
-        >
-          A cinematic olfactory interpretation of shadows and light. Cold-distilled botanical extraits crafted from wild-harvested French cypress, sacred Somali resins, and aged Mysore sandalwood. Discover your singular olfactory signature before the seasonal cellar batch seals.
-        </motion.p>
+          {/* Concise 5-second Value Proposition */}
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.45 }}
+            className="text-base sm:text-lg text-[#5A5248] font-sans leading-relaxed max-w-xl"
+          >
+            Experience pure high-concentration Extraits formulated with first-dawn May Roses, Calabria Bergamot, and aged Mysore Sandalwood. Uncompromising French craftsmanship with a legendary 16-hour sillage.
+          </motion.p>
 
-        {/* Primary Magnetic CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col items-center gap-5"
-        >
-          <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
+          {/* Fragrance Selector Tabs */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.55 }}
+            className="space-y-2 pt-1"
+          >
+            <p className="text-xs uppercase tracking-widest font-mono text-[#8C827A]">
+              Select Scent Profile to Preview:
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {FRAGRANCE_PROFILES.map((frag) => {
+                const isActive = currentFragrance.id === frag.id;
+                return (
+                  <button
+                    key={frag.id}
+                    onClick={() => onSelectFragrance(frag)}
+                    className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-2 border ${
+                      isActive
+                        ? 'bg-[#1C1917] text-[#FAF8F5] border-[#1C1917] shadow-sm scale-105'
+                        : 'bg-white/80 text-[#4A4238] border-[#E8E0D5] hover:border-[#C9A86A] hover:bg-white'
+                    }`}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full"
+                      style={{ backgroundColor: frag.bottleColor }}
+                    />
+                    <span>{frag.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Primary Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
+            className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+          >
+            {/* Direct Shop/Add-to-Bag Button */}
             <button
-              onClick={onOpenQuiz}
-              id="hero-primary-cta-btn"
-              type="button"
-              className="group bg-[#F0F0F0] text-black px-9 sm:px-12 py-4 sm:py-5 rounded-none font-bold text-xs uppercase tracking-[0.25em] hover:bg-[#BC9B6A] hover:text-white transition-all duration-300 flex items-center gap-3 cursor-pointer shadow-2xl active:scale-95"
+              onClick={handleAddHeroItem}
+              id="hero-shop-now-btn"
+              className="px-8 py-4 bg-[#1C1917] hover:bg-[#9F7E44] text-[#FAF8F5] rounded-full font-bold text-xs uppercase tracking-[0.2em] shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 active:scale-95 group"
             >
-              <Sparkles className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
-              <span>Find Your Scent</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              {addedAnimation ? (
+                <>
+                  <Check className="w-4 h-4 text-[#A7F3D0]" />
+                  <span>Added to Scent Bag!</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-4 h-4 text-[#C9A86A] group-hover:scale-110 transition-transform" />
+                  <span>Shop {currentFragrance.name} · ${currentFragrance.priceNum}</span>
+                </>
+              )}
             </button>
 
-            <div className="flex flex-col text-left">
-              <span className="text-[9px] uppercase tracking-tighter text-white/40 font-mono">Formulation Starts At</span>
-              <span className="text-xl font-serif text-[#F0F0F0]">$185.00 <span className="text-xs text-white/40 font-sans font-normal">/ 100ml Extrait</span></span>
-            </div>
-          </div>
+            {/* Scent Consultation / Finder Button */}
+            <button
+              onClick={onOpenQuiz}
+              id="hero-quiz-cta-btn"
+              className="px-6 py-4 bg-white hover:bg-[#FAF4EC] text-[#1C1917] border border-[#C9A86A] rounded-full font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-xs"
+            >
+              <Sparkles className="w-4 h-4 text-[#9F7E44]" />
+              <span>Scent Match Quiz</span>
+            </button>
+          </motion.div>
 
-          {/* Friction-reducing reassurance copy */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-white/40 mt-2">
+          {/* Trust Guarantees */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[#7A7268] pt-2"
+          >
             <span className="flex items-center gap-1.5">
-              <Droplet className="w-3.5 h-3.5 text-[#BC9B6A]" />
-              <span>Complimentary Discovery Vials Included</span>
+              <Droplet className="w-3.5 h-3.5 text-[#9F7E44]" />
+              <span>Free 2ml Matching Sample with 100ml</span>
             </span>
-            <span className="hidden sm:inline text-white/20">·</span>
+            <span className="hidden sm:inline text-[#D4C8B8]">·</span>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#BC9B6A]" />
-              <span>100% Risk-Free Return Guarantee</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-[#9F7E44]" />
+              <span>30-Day Scent Match Guarantee</span>
             </span>
-            <span className="hidden sm:inline text-white/20">·</span>
-            <span>No Account Required</span>
+            <span className="hidden sm:inline text-[#D4C8B8]">·</span>
+            <span className="flex items-center gap-1.5">
+              <Award className="w-3.5 h-3.5 text-[#9F7E44]" />
+              <span>Grasse Master Formula</span>
+            </span>
+          </motion.div>
+        </div>
+
+        {/* Right Column: Vivid Editorial Product Card with Quick Look */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.4 }}
+          className="lg:col-span-5 relative"
+        >
+          <div className="relative bg-white/90 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-[#E8E0D5] shadow-xl overflow-hidden group">
+            {/* Ambient Background Glow */}
+            <div
+              className="absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-40 transition-colors duration-700"
+              style={{ backgroundColor: currentFragrance.bottleColor }}
+            />
+
+            {/* Top Badging on Card */}
+            <div className="flex items-center justify-between border-b border-[#F0EAE1] pb-4 mb-6">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#9F7E44]">
+                  FEATURED EXTRAIT
+                </span>
+                <h3 className="font-serif text-2xl font-bold text-[#1C1917]">
+                  {currentFragrance.name}
+                </h3>
+              </div>
+              <span className="font-mono text-xl font-bold text-[#1C1917]">
+                ${currentFragrance.priceNum}
+              </span>
+            </div>
+
+            {/* Vivid Fragrance Visual with Sensory Atmosphere */}
+            <div className="relative rounded-xl overflow-hidden aspect-4/3 mb-6 bg-[#FAF4EC] border border-[#E8E0D5]">
+              <img
+                src={currentFragrance.heroImage}
+                alt={currentFragrance.name}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex flex-col justify-end p-4 text-white">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#E5C78B]">
+                  {currentFragrance.primaryAccord || currentFragrance.archetype}
+                </span>
+                <p className="text-sm font-serif italic text-white/90">
+                  &ldquo;{currentFragrance.subtitle}&rdquo;
+                </p>
+              </div>
+            </div>
+
+            {/* Note Pyramid Snapshot */}
+            <div className="grid grid-cols-3 gap-2 text-center text-xs pb-6 border-b border-[#F0EAE1]">
+              <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#F0EAE1]">
+                <span className="text-[9px] uppercase font-mono text-[#8C827A] block">Top</span>
+                <span className="font-medium text-[#1C1917] truncate block text-[11px] mt-0.5">
+                  {currentFragrance.topNotes?.[0] || 'Bergamot'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#F0EAE1]">
+                <span className="text-[9px] uppercase font-mono text-[#8C827A] block">Heart</span>
+                <span className="font-medium text-[#1C1917] truncate block text-[11px] mt-0.5">
+                  {currentFragrance.heartNotes?.[0] || 'Centifolia Rose'}
+                </span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#F0EAE1]">
+                <span className="text-[9px] uppercase font-mono text-[#8C827A] block">Base</span>
+                <span className="font-medium text-[#1C1917] truncate block text-[11px] mt-0.5">
+                  {currentFragrance.baseNotes?.[0] || 'Sandalwood'}
+                </span>
+              </div>
+            </div>
+
+            {/* Interactive Bottom Actions */}
+            <div className="pt-4 flex items-center justify-between gap-3">
+              <button
+                onClick={scrollToAtelier}
+                className="flex-1 py-3 px-4 rounded-xl bg-[#FAF4EC] hover:bg-[#F3E8D7] text-[#9F7E44] font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>3D Flacon Atelier</span>
+              </button>
+              <button
+                onClick={handleAddHeroItem}
+                className="flex-1 py-3 px-4 rounded-xl bg-[#1C1917] hover:bg-[#9F7E44] text-[#FAF8F5] font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-xs"
+              >
+                <ShoppingBag className="w-3.5 h-3.5 text-[#C9A86A]" />
+                <span>Quick Add</span>
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>
 
-      {/* Bottom Floating Visual Indicator & Scroll Prompt */}
+      {/* Bottom Scroll Prompt Bar */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.1 }}
-        className="max-w-7xl mx-auto w-full relative z-20 flex items-center justify-between pt-6 border-t border-white/10 text-xs font-mono text-white/40"
+        transition={{ duration: 1, delay: 1.0 }}
+        className="max-w-7xl mx-auto w-full relative z-20 flex items-center justify-between pt-4 border-t border-[#E8E0D5] text-xs font-mono text-[#8C827A]"
       >
-        <div className="flex items-center gap-2.5">
-          <Compass className="w-3.5 h-3.5 text-[#BC9B6A] animate-spin" style={{ animationDuration: '12s' }} />
-          <span className="tracking-wider">CURRENT FOCUS: {MASTER_FRAGRANCE.name}</span>
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#C9A86A]" />
+          <span>CURRENT FOCUS: {currentFragrance.name} ({currentFragrance.editionNumber})</span>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="uppercase tracking-[0.2em] text-[10px] text-white/50">SCROLL TO EXPLORE NOTES PYRAMID</span>
-          <span className="w-5 h-5 rounded-full border border-white/20 flex items-center justify-center text-[10px] text-white/60 animate-bounce">
+        <button
+          onClick={scrollToAtelier}
+          className="flex items-center gap-2 text-[#4A4238] hover:text-[#9F7E44] transition-colors cursor-pointer"
+        >
+          <span className="uppercase tracking-widest text-[10px]">SCROLL TO EXPLORE NOTES & ATELIER</span>
+          <span className="w-5 h-5 rounded-full border border-[#C9A86A] flex items-center justify-center text-[10px] text-[#9F7E44] animate-bounce">
             ↓
           </span>
-        </div>
+        </button>
       </motion.div>
     </section>
   );
 };
+

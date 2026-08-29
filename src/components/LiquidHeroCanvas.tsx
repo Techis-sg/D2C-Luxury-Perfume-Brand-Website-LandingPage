@@ -32,69 +32,67 @@ export const LiquidHeroCanvas: React.FC<{ className?: string }> = ({ className =
     };
     window.addEventListener('resize', handleResize);
 
-    // Multi-layer organic fluid waves simulating swirling dark perfume extrait
+    // Multi-layer organic fluid watercolor waves simulating sunlit botanical rose extraits & gold essence
     let time = 0;
 
     const render = () => {
-      time += 0.006;
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
+      time += 0.005;
+      mouseX += (targetMouseX - mouseX) * 0.04;
+      mouseY += (targetMouseY - mouseY) * 0.04;
 
-      // Base deep noir fill
-      ctx.fillStyle = '#09090b';
+      // Base warm French alabaster/ivory fill
+      ctx.fillStyle = '#FAF8F5';
       ctx.fillRect(0, 0, width, height);
 
-      // 1. Primary Swirling Amber Nebula Core
+      // 1. Primary Warm Rose Amber Solar Halo
       const grad1 = ctx.createRadialGradient(
-        width * 0.5 + Math.sin(time * 0.8) * 120 + (mouseX - width / 2) * 0.1,
-        height * 0.48 + Math.cos(time * 0.6) * 90 + (mouseY - height / 2) * 0.1,
-        60,
+        width * 0.52 + Math.sin(time * 0.7) * 90 + (mouseX - width / 2) * 0.08,
+        height * 0.42 + Math.cos(time * 0.5) * 70 + (mouseY - height / 2) * 0.08,
+        40,
         width * 0.5,
-        height * 0.5,
-        Math.max(width, height) * 0.75
+        height * 0.45,
+        Math.max(width, height) * 0.65
       );
-      grad1.addColorStop(0, 'rgba(197, 154, 88, 0.18)');
-      grad1.addColorStop(0.3, 'rgba(139, 85, 25, 0.12)');
-      grad1.addColorStop(0.65, 'rgba(38, 24, 12, 0.08)');
-      grad1.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      grad1.addColorStop(0, 'rgba(238, 175, 150, 0.28)'); // warm rose-peach
+      grad1.addColorStop(0.35, 'rgba(226, 197, 143, 0.20)'); // golden honey
+      grad1.addColorStop(0.7, 'rgba(245, 238, 227, 0.12)');
+      grad1.addColorStop(1, 'rgba(250, 248, 245, 0)');
 
       ctx.fillStyle = grad1;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Secondary Smoked Violet/Charcoal Mist Flow
+      // 2. Secondary Luminous Provence Lavender/Citron Aura
       const grad2 = ctx.createRadialGradient(
-        width * 0.3 + Math.cos(time * 0.5) * 180,
-        height * 0.7 + Math.sin(time * 0.7) * 140,
+        width * 0.25 + Math.cos(time * 0.4) * 120,
+        height * 0.65 + Math.sin(time * 0.6) * 90,
         30,
-        width * 0.4,
+        width * 0.35,
         height * 0.6,
-        width * 0.6
+        width * 0.55
       );
-      grad2.addColorStop(0, 'rgba(88, 70, 110, 0.11)');
-      grad2.addColorStop(0.5, 'rgba(35, 28, 48, 0.06)');
-      grad2.addColorStop(1, 'rgba(9, 9, 11, 0)');
+      grad2.addColorStop(0, 'rgba(215, 185, 213, 0.18)'); // soft Grasse Iris
+      grad2.addColorStop(0.5, 'rgba(240, 220, 180, 0.10)'); // neroli blossom
+      grad2.addColorStop(1, 'rgba(250, 248, 245, 0)');
 
       ctx.fillStyle = grad2;
       ctx.fillRect(0, 0, width, height);
 
-      // 3. Fluid Wave Ribbons
+      // 3. Fluid Silk Watercolor Waves
       ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-
       const numWaves = 4;
       for (let w = 0; w < numWaves; w++) {
         ctx.beginPath();
-        const baseOffset = (w * Math.PI) / 2;
-        const waveSpeed = time * (0.8 + w * 0.2);
+        const baseOffset = (w * Math.PI) / 2.2;
+        const waveSpeed = time * (0.7 + w * 0.15);
         
         ctx.moveTo(0, height);
         for (let x = 0; x <= width; x += 25) {
           const nx = x / width;
           const y =
-            height * 0.65 +
-            Math.sin(nx * 4 + waveSpeed + baseOffset) * 60 +
-            Math.cos(nx * 2 - waveSpeed * 0.5) * 45 +
-            Math.sin((x + mouseX) * 0.003) * 30;
+            height * 0.68 +
+            Math.sin(nx * 3.5 + waveSpeed + baseOffset) * 45 +
+            Math.cos(nx * 2 - waveSpeed * 0.4) * 35 +
+            Math.sin((x + mouseX) * 0.002) * 20;
 
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -102,24 +100,24 @@ export const LiquidHeroCanvas: React.FC<{ className?: string }> = ({ className =
         ctx.lineTo(width, height);
         ctx.closePath();
 
-        const alpha = 0.03 + (w === 0 ? 0.04 : 0.015);
-        ctx.fillStyle = w % 2 === 0 ? `rgba(229, 195, 136, ${alpha})` : `rgba(180, 140, 80, ${alpha})`;
+        const alpha = 0.04 + (w === 0 ? 0.03 : 0.015);
+        ctx.fillStyle = w % 2 === 0 ? `rgba(201, 168, 106, ${alpha})` : `rgba(226, 149, 120, ${alpha})`;
         ctx.fill();
       }
 
-      // 4. Subtle Golden Filament Streams
+      // 4. Subtle Golden Sunlight Filament Streams
       for (let i = 0; i < 3; i++) {
         ctx.beginPath();
-        const speed = time * (1.2 + i * 0.3);
-        const yStart = height * (0.3 + i * 0.2);
+        const speed = time * (0.9 + i * 0.25);
+        const yStart = height * (0.28 + i * 0.22);
         
-        for (let x = 0; x <= width; x += 40) {
-          const y = yStart + Math.sin(x * 0.004 + speed) * 80 + Math.cos(speed * 0.8 + x * 0.002) * 50;
+        for (let x = 0; x <= width; x += 35) {
+          const y = yStart + Math.sin(x * 0.003 + speed) * 60 + Math.cos(speed * 0.7 + x * 0.0018) * 35;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(229, 195, 136, ${0.04 + i * 0.02})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(201, 168, 106, ${0.12 + i * 0.04})`;
+        ctx.lineWidth = 1.2;
         ctx.stroke();
       }
 
@@ -145,3 +143,4 @@ export const LiquidHeroCanvas: React.FC<{ className?: string }> = ({ className =
     />
   );
 };
+

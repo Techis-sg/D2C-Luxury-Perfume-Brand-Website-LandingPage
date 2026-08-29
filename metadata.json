@@ -1,6 +1,6 @@
 {
-  "name": "AURA NOIR — Maison de Haute Parfumerie",
-  "description": "Award-caliber editorial fragrance experience. Atmospheric olfactory storytelling, 3D interactive bottle showcase, scroll-pinned scent notes pyramid, and intuitive discovery quiz.",
+  "name": "MAISON D’ORPHÉE — Haute Parfumerie Grasse",
+  "description": "Sensory luxury perfume maison from Grasse. Explore handcrafted Extraits de Parfum, interactive 3D flacons, personalized bottle engraving, and bespoke olfactory diagnostics.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

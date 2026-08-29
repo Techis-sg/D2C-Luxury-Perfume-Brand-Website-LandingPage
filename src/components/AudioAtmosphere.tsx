@@ -25,7 +25,7 @@ export const AudioAtmosphere: React.FC<{ className?: string }> = ({ className = 
       masterGain.connect(ctx.destination);
       masterGainRef.current = masterGain;
 
-      // 1. Deep Warm Cedar Drone (Fundamental 55Hz - A1 & 110Hz - A2 harmonic)
+      // 1. Deep Warm Cedar & Rose Drone (Fundamental 55Hz - A1 & 110Hz - A2 harmonic)
       const freqs = [55, 110, 164.81, 220];
       const gains = [0.4, 0.25, 0.15, 0.08];
 
@@ -128,28 +128,29 @@ export const AudioAtmosphere: React.FC<{ className?: string }> = ({ className = 
       type="button"
       id="soundscape-toggle-btn"
       aria-label={isPlaying ? 'Mute ambient soundscape' : 'Enable atmospheric soundscape'}
-      className={`group flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-white/10 bg-[#121216]/70 hover:bg-[#18181f] hover:border-[#c59a58]/40 transition-all duration-300 backdrop-blur-md text-[11px] tracking-widest uppercase font-mono text-[#d4d4d8] ${className}`}
+      className={`group flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E8E0D5] bg-white/90 hover:bg-[#FAF4EC] hover:border-[#C9A86A] transition-all duration-300 backdrop-blur-md text-[11px] tracking-wider uppercase font-mono text-[#6B6358] shadow-xs cursor-pointer ${className}`}
     >
       <div className="relative flex items-center justify-center w-3 h-3">
         {isPlaying ? (
           <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c59a58] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#c59a58]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9F7E44] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#9F7E44]"></span>
           </span>
         ) : (
-          <span className="h-1.5 w-1.5 rounded-full bg-zinc-600 group-hover:bg-zinc-400"></span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#8C827A] group-hover:bg-[#9F7E44]"></span>
         )}
       </div>
 
-      <span className="text-zinc-400 group-hover:text-white transition-colors">
+      <span className="text-[#4A4238] font-medium group-hover:text-[#1C1917] transition-colors">
         {isPlaying ? 'Soundscape On' : 'Boutique Sound'}
       </span>
 
       {isPlaying ? (
-        <Volume2 className="w-3.5 h-3.5 text-[#e5c388] animate-pulse" />
+        <Volume2 className="w-3.5 h-3.5 text-[#9F7E44] animate-pulse" />
       ) : (
-        <VolumeX className="w-3.5 h-3.5 text-zinc-500 group-hover:text-zinc-300" />
+        <VolumeX className="w-3.5 h-3.5 text-[#8C827A] group-hover:text-[#4A4238]" />
       )}
     </button>
   );
 };
+

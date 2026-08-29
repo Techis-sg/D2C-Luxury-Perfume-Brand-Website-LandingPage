@@ -61,27 +61,27 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
 
   return (
     <section
-      className="relative py-28 px-4 sm:px-6 lg:px-8 bg-[#0A0A0A] border-b border-white/10 overflow-hidden"
+      className="relative py-24 px-4 sm:px-6 lg:px-8 bg-[#FAF8F5] border-b border-[#E8E0D5] overflow-hidden"
       id="scent-pyramid-section"
     >
       {/* Subtle background radial ambient glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-[#BC9B6A]/5 blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-[#C9A86A]/10 blur-[120px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto relative z-10 space-y-16">
+      <div className="max-w-7xl mx-auto relative z-10 space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#E8E0D5] pb-8">
           <div className="space-y-3">
-            <div className="flex items-center gap-3 text-[10px] font-mono tracking-[0.35em] text-[#BC9B6A] uppercase">
-              <span className="h-[1px] w-8 bg-[#BC9B6A]" />
+            <div className="flex items-center gap-3 text-[11px] font-semibold tracking-widest text-[#9F7E44] uppercase">
+              <span className="h-[1px] w-8 bg-[#C9A86A]" />
               <span>THE OLFACTORY ARCHITECTURE</span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#F0F0F0] font-normal tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl text-[#1C1917] font-bold tracking-tight">
               The Scent-Notes Pyramid
             </h2>
           </div>
-          <p className="max-w-md text-sm font-sans text-white/50 leading-relaxed">
-            Every formulation is a calibrated kinetic sculpture. As volatile molecules evaporate,
-            deep raw resins uncoil across your body’s unique natural thermal gradient.
+          <p className="max-w-md text-sm font-sans text-[#6B6358] leading-relaxed">
+            Every formulation is a calibrated kinetic symphony. As top citrus evaporates in morning warmth,
+            rich rose absinthe and aged Mysore santal bloom across your unique skin warmth.
           </p>
         </div>
 
@@ -99,33 +99,33 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
                 }}
                 id={`pyramid-tab-${cat.key.toLowerCase()}`}
                 type="button"
-                className={`text-left p-6 sm:p-7 rounded-sm border transition-all duration-300 relative overflow-hidden group cursor-pointer ${
+                className={`text-left p-6 sm:p-7 rounded-2xl border transition-all duration-300 relative overflow-hidden group cursor-pointer ${
                   isActive
-                    ? 'bg-[#141414] border-[#BC9B6A] shadow-2xl shadow-black'
-                    : 'bg-[#0D0D0D] border-white/10 hover:border-white/20 hover:bg-[#121212]'
+                    ? 'bg-white border-[#C9A86A] shadow-md'
+                    : 'bg-white/60 border-[#E8E0D5] hover:border-[#C9A86A]/60 hover:bg-white'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="active-pyramid-indicator"
-                    className="absolute top-0 left-0 right-0 h-[2px] bg-[#BC9B6A]"
+                    className="absolute top-0 left-0 right-0 h-[3px] bg-[#C9A86A]"
                   />
                 )}
 
                 <div className="flex items-center justify-between mb-3 text-xs font-mono">
-                  <span className={`tracking-[0.25em] text-[10px] ${isActive ? 'text-[#BC9B6A] font-bold' : 'text-white/40'}`}>
-                    STAGE 0{idx + 1}
+                  <span className={`tracking-wider text-[10px] font-bold uppercase ${isActive ? 'text-[#9F7E44]' : 'text-[#8C827A]'}`}>
+                    PHASE 0{idx + 1}
                   </span>
-                  <span className="flex items-center gap-1.5 text-white/50 text-[11px]">
-                    <Clock className="w-3.5 h-3.5 text-[#BC9B6A]" />
+                  <span className="flex items-center gap-1.5 text-[#6B6358] text-[11px] font-medium">
+                    <Clock className="w-3.5 h-3.5 text-[#9F7E44]" />
                     <span>{cat.timeline}</span>
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl text-[#F0F0F0] font-medium mb-1 group-hover:text-white transition-colors">
+                <h3 className="font-serif text-2xl text-[#1C1917] font-bold mb-1 group-hover:text-[#9F7E44] transition-colors">
                   {cat.label}
                 </h3>
-                <p className="text-xs text-white/40 font-sans">
+                <p className="text-xs text-[#7A7268] font-sans">
                   {cat.subtitle}
                 </p>
               </button>
@@ -152,47 +152,47 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
                     <div
                       key={note.id}
                       onClick={() => setSelectedNote(note)}
-                      className={`p-6 rounded-sm border transition-all duration-300 cursor-pointer ${
+                      className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#141414] border-[#BC9B6A] shadow-xl'
-                          : 'bg-[#0D0D0D] border-white/10 hover:border-white/20 hover:bg-[#121212]'
+                          ? 'bg-white border-[#C9A86A] shadow-md scale-[1.01]'
+                          : 'bg-white/70 border-[#E8E0D5] hover:border-[#C9A86A]/60 hover:bg-white'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-4 mb-3">
                         <div className="flex items-center gap-3">
                           <div
-                            className={`p-2.5 rounded-sm border ${
+                            className={`p-3 rounded-xl border ${
                               isCurrent
-                                ? 'bg-[#BC9B6A]/15 border-[#BC9B6A] text-[#BC9B6A]'
-                                : 'bg-white/[0.03] border-white/10 text-white/50'
+                                ? 'bg-[#FAF4EC] border-[#C9A86A] text-[#9F7E44]'
+                                : 'bg-[#FAF8F5] border-[#E8E0D5] text-[#8C827A]'
                             }`}
                           >
                             {getIcon(note.iconName)}
                           </div>
                           <div>
-                            <span className="text-[9px] font-mono tracking-[0.25em] text-[#BC9B6A] uppercase block">
+                            <span className="text-[10px] font-mono tracking-wider font-bold text-[#9F7E44] uppercase block">
                               {note.tag} · {note.concentration}
                             </span>
-                            <h4 className="font-serif text-xl sm:text-2xl text-[#F0F0F0] font-medium">
+                            <h4 className="font-serif text-xl sm:text-2xl text-[#1C1917] font-bold">
                               {note.name}
                             </h4>
                           </div>
                         </div>
 
                         <div className="text-right">
-                          <span className="text-xs font-mono text-white/50 block">{note.volatility}</span>
-                          <span className="text-[10px] font-mono text-white/30">{note.olfactoryFamily}</span>
+                          <span className="text-xs font-mono text-[#6B6358] font-semibold block">{note.volatility}</span>
+                          <span className="text-[10px] font-mono text-[#8C827A]">{note.olfactoryFamily}</span>
                         </div>
                       </div>
 
-                      <p className="text-sm text-white/60 font-sans leading-relaxed mb-4">
+                      <p className="text-sm text-[#5A5248] font-sans leading-relaxed mb-4">
                         {note.description}
                       </p>
 
-                      <div className="flex items-center justify-between text-xs font-mono text-white/40 pt-3 border-t border-white/5">
-                        <span className="italic text-white/50 font-serif text-sm">{note.botanicalName}</span>
-                        <span className="flex items-center gap-1.5 text-[#BC9B6A]">
-                          <MapPin className="w-3 h-3" />
+                      <div className="flex items-center justify-between text-xs font-mono text-[#7A7268] pt-3 border-t border-[#F0EAE1]">
+                        <span className="italic text-[#6B6358] font-serif text-sm">{note.botanicalName}</span>
+                        <span className="flex items-center gap-1.5 text-[#9F7E44] font-semibold">
+                          <MapPin className="w-3.5 h-3.5" />
                           <span>{note.origin}</span>
                         </span>
                       </div>
@@ -205,32 +205,29 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
 
           {/* Botanical Origin Map Pin Radar Card (Right Column) */}
           <div className="lg:col-span-5">
-            <div className="p-8 rounded-sm bg-[#0D0D0D] border border-white/10 relative overflow-hidden space-y-6 sticky top-28">
-              {/* Subtle map coordinate grid background */}
-              <div className="absolute inset-0 bg-[radial-gradient(#BC9B6A_1px,transparent_1px)] [background-size:20px_20px] opacity-10 pointer-events-none" />
-
-              <div className="flex items-center justify-between relative z-10 border-b border-white/10 pb-4">
+            <div className="p-7 rounded-2xl bg-white border border-[#E8E0D5] shadow-md relative overflow-hidden space-y-6 sticky top-28">
+              <div className="flex items-center justify-between relative z-10 border-b border-[#F0EAE1] pb-4">
                 <div className="flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#BC9B6A]" />
-                  <span className="font-mono text-xs tracking-widest text-white/70 uppercase">
-                    HARVEST ORIGIN RADAR
+                  <Compass className="w-4 h-4 text-[#9F7E44]" />
+                  <span className="font-mono text-xs tracking-wider text-[#1C1917] font-bold uppercase">
+                    HARVEST TERROIR RADAR
                   </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-sm bg-[#BC9B6A]/10 text-[#BC9B6A] border border-[#BC9B6A]/20 font-mono text-[11px]">
+                <span className="px-2.5 py-1 rounded-full bg-[#FAF4EC] text-[#9F7E44] border border-[#E8DCC8] font-mono text-[11px] font-bold">
                   {selectedNote.coordinates}
                 </span>
               </div>
 
               {/* Graphical radar map preview */}
-              <div className="relative h-48 w-full rounded-sm bg-[#070707] border border-white/10 flex items-center justify-center overflow-hidden">
+              <div className="relative h-44 w-full rounded-xl bg-[#FAF8F5] border border-[#E8E0D5] flex items-center justify-center overflow-hidden">
                 {/* Radar Concentric Rings */}
-                <div className="absolute w-40 h-40 rounded-full border border-[#BC9B6A]/15 animate-ping" style={{ animationDuration: '4s' }} />
-                <div className="absolute w-32 h-32 rounded-full border border-[#BC9B6A]/25" />
-                <div className="absolute w-20 h-20 rounded-full border border-[#BC9B6A]/40" />
+                <div className="absolute w-36 h-36 rounded-full border border-[#C9A86A]/20 animate-ping" style={{ animationDuration: '3.5s' }} />
+                <div className="absolute w-28 h-28 rounded-full border border-[#C9A86A]/30" />
+                <div className="absolute w-16 h-16 rounded-full border border-[#C9A86A]/50" />
                 
                 {/* Crosshairs */}
-                <div className="absolute inset-x-0 h-px bg-white/10" />
-                <div className="absolute inset-y-0 w-px bg-white/10" />
+                <div className="absolute inset-x-0 h-px bg-[#E8E0D5]" />
+                <div className="absolute inset-y-0 w-px bg-[#E8E0D5]" />
 
                 {/* Central Origin Pin */}
                 <motion.div
@@ -239,10 +236,10 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
                   animate={{ scale: 1 }}
                   className="relative z-10 flex flex-col items-center gap-1"
                 >
-                  <div className="p-3 rounded-full bg-[#BC9B6A] text-[#0A0A0A] shadow-xl shadow-[#BC9B6A]/30">
-                    <MapPin className="w-5 h-5 fill-[#0A0A0A]" />
+                  <div className="p-3 rounded-full bg-[#C9A86A] text-white shadow-lg">
+                    <MapPin className="w-5 h-5 fill-white" />
                   </div>
-                  <span className="px-3 py-1 rounded-sm bg-[#121212] border border-white/10 text-[11px] font-mono text-white whitespace-nowrap shadow-lg">
+                  <span className="px-3 py-0.5 rounded-full bg-white border border-[#E8E0D5] text-[11px] font-mono text-[#1C1917] font-bold whitespace-nowrap shadow-xs">
                     {selectedNote.region}
                   </span>
                 </motion.div>
@@ -251,25 +248,25 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
               {/* Detailed note dissection */}
               <div className="space-y-4 relative z-10">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono tracking-[0.2em] text-white/40 uppercase">
+                  <span className="text-[10px] font-mono tracking-wider text-[#8C827A] uppercase">
                     SELECTED BOTANICAL FRACTION
                   </span>
-                  <h4 className="font-serif text-2xl text-[#F0F0F0] font-medium">
+                  <h4 className="font-serif text-2xl text-[#1C1917] font-bold">
                     {selectedNote.name}
                   </h4>
-                  <p className="text-xs font-mono text-[#BC9B6A] italic">
+                  <p className="text-xs font-mono text-[#9F7E44] italic">
                     {selectedNote.botanicalName}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 p-4 rounded-sm bg-white/[0.02] border border-white/10 text-xs font-mono">
+                <div className="grid grid-cols-2 gap-3 p-4 rounded-xl bg-[#FAF8F5] border border-[#E8E0D5] text-xs font-mono">
                   <div>
-                    <span className="text-white/40 block mb-0.5 text-[10px] uppercase">Extraction Method</span>
-                    <span className="text-white/80">Cold Maceration</span>
+                    <span className="text-[#8C827A] block mb-0.5 text-[10px] uppercase">Extraction Method</span>
+                    <span className="text-[#1C1917] font-medium">Dawn Cold Distillation</span>
                   </div>
                   <div>
-                    <span className="text-white/40 block mb-0.5 text-[10px] uppercase">Formula Ratio</span>
-                    <span className="text-[#BC9B6A] font-bold">{selectedNote.concentration}</span>
+                    <span className="text-[#8C827A] block mb-0.5 text-[10px] uppercase">Pure Extrait Ratio</span>
+                    <span className="text-[#9F7E44] font-bold">{selectedNote.concentration}</span>
                   </div>
                 </div>
 
@@ -277,10 +274,11 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
                   onClick={onOpenQuiz}
                   id="pyramid-find-match-btn"
                   type="button"
-                  className="w-full py-4 px-5 rounded-none bg-[#F0F0F0] hover:bg-[#BC9B6A] text-black hover:text-white font-mono text-xs uppercase font-bold tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer shadow-lg active:scale-95"
+                  className="w-full py-3.5 px-5 rounded-full bg-[#1C1917] hover:bg-[#9F7E44] text-[#FAF8F5] font-mono text-xs uppercase font-bold tracking-wider transition-all flex items-center justify-center gap-2 shadow-md active:scale-98 cursor-pointer"
                 >
+                  <Sparkles className="w-3.5 h-3.5 text-[#C9A86A]" />
                   <span>Find Notes That Match Your Skin</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -290,3 +288,4 @@ export const NotesPyramidScroll: React.FC<NotesPyramidScrollProps> = ({ onOpenQu
     </section>
   );
 };
+
