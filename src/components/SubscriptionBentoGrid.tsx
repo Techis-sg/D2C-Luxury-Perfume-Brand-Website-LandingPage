@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Package, Sparkles, Droplets, BookOpen, ShieldCheck, ArrowRight, Check, Compass, Layers, ShoppingBag } from 'lucide-react';
+import { IconPackage as Package, IconSparkles as Sparkles, IconDroplets as Droplets, IconBook as BookOpen, IconShieldCheck as ShieldCheck, IconArrowRight as ArrowRight, IconCheck as Check, IconCompass as Compass, IconLayersIntersect as Layers, IconShoppingBag as ShoppingBag } from '@tabler/icons-react';
 import { BENTO_BOX_ITEMS } from '../data/fragranceData';
 import { BentoBoxItem } from '../types';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Quote, CheckCircle2, Award, Heart } from 'lucide-react';
+import { IconStar as Star, IconQuote as Quote, IconCircleCheck as CheckCircle2, IconAward as Award, IconHeart as Heart } from '@tabler/icons-react';
 import { REVIEWS_COLLECTION } from '../data/fragranceData';
 
 export const MarqueeReviews: React.FC = () => {

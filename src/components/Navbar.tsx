@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Menu, X, Compass, Droplets, BookOpen, Layers, Star, ShoppingBag } from 'lucide-react';
+import { IconSparkles as Sparkles, IconMenu2 as Menu, IconX as X, IconCompass as Compass, IconDroplets as Droplets, IconBook as BookOpen, IconLayersIntersect as Layers, IconStar as Star, IconShoppingBag as ShoppingBag } from '@tabler/icons-react';
 import { AudioAtmosphere } from './AudioAtmosphere';
 
 interface NavbarProps {

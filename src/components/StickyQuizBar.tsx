@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, ArrowRight, Droplet } from 'lucide-react';
+import { IconSparkles as Sparkles, IconArrowRight as ArrowRight, IconDroplet as Droplet } from '@tabler/icons-react';
 
 interface StickyQuizBarProps {
   onOpenQuiz: () => void;

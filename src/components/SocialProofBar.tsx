@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Award, Droplets, Sparkles, ShieldCheck } from 'lucide-react';
+import { IconStar as Star, IconAward as Award, IconDroplets as Droplets, IconSparkles as Sparkles, IconShieldCheck as ShieldCheck } from '@tabler/icons-react';
 
 export const SocialProofBar: React.FC = () => {
   const pressItems = [

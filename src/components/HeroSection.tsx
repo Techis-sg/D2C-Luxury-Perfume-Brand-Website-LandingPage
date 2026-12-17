@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, ArrowRight, ShieldCheck, Droplet, Star, ShoppingBag, Eye, Award, Check } from 'lucide-react';
+import { IconSparkles as Sparkles, IconArrowRight as ArrowRight, IconShieldCheck as ShieldCheck, IconDroplet as Droplet, IconStar as Star, IconShoppingBag as ShoppingBag, IconEye as Eye, IconAward as Award, IconCheck as Check } from '@tabler/icons-react';
 import { LiquidHeroCanvas } from './LiquidHeroCanvas';
 import { FRAGRANCE_PROFILES } from '../data/fragranceData';
 import { FragranceProfile } from '../types';

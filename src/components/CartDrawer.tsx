@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, ShoppingBag, Plus, Minus, Trash2, ShieldCheck, Sparkles, Gift, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { IconX as X, IconShoppingBag as ShoppingBag, IconPlus as Plus, IconMinus as Minus, IconTrash as Trash2, IconShieldCheck as ShieldCheck, IconSparkles as Sparkles, IconGift as Gift, IconArrowRight as ArrowRight, IconCircleCheck as CheckCircle2 } from '@tabler/icons-react';
 import { CartItem } from '../types';
 import confetti from 'canvas-confetti';
 

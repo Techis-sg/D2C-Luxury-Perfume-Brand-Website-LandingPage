@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sun, Sparkles, Compass, Trees, Flame, Flower2, Shield, Layers, Droplets, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { IconSun as Sun, IconSparkles as Sparkles, IconCompass as Compass, IconTrees as Trees, IconFlame as Flame, IconFlower as Flower2, IconShield as Shield, IconLayersIntersect as Layers, IconDroplets as Droplets, IconMapPin as MapPin, IconClock as Clock, IconArrowRight as ArrowRight } from '@tabler/icons-react';
 import { SCENT_NOTES_PYRAMID } from '../data/fragranceData';
 import { ScentNote } from '../types';
 

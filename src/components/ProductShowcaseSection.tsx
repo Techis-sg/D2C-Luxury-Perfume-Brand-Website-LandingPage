@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Compass, Eye, ShieldCheck, ArrowRight, Rotate3d, Layers, ShoppingBag, Droplets, Wand2, Check } from 'lucide-react';
+import { IconSparkles as Sparkles, IconCompass as Compass, IconEye as Eye, IconShieldCheck as ShieldCheck, IconArrowRight as ArrowRight, IconRotate3d as Rotate3d, IconLayersIntersect as Layers, IconShoppingBag as ShoppingBag, IconDroplets as Droplets, IconWand as Wand2, IconCheck as Check } from '@tabler/icons-react';
 import { InteractiveBottle3D } from './InteractiveBottle3D';
 import { BOTTLE_CALLOUTS, FRAGRANCE_PROFILES } from '../data/fragranceData';
 import { FragranceProfile } from '../types';

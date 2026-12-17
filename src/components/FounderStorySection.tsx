@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Compass, Sparkles, Feather, Award, CheckCircle2, ArrowRight } from 'lucide-react';
+import { IconCompass as Compass, IconSparkles as Sparkles, IconFeather as Feather, IconAward as Award, IconCircleCheck as CheckCircle2, IconArrowRight as ArrowRight } from '@tabler/icons-react';
 
 interface FounderStoryProps {
   onOpenQuiz: () => void;

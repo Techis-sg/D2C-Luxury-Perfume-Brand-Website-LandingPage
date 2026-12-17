@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX, Radio } from 'lucide-react';
+import { IconVolume2 as Volume2, IconVolumeOff as VolumeX, IconRadio as Radio } from '@tabler/icons-react';
 
 export const AudioAtmosphere: React.FC<{ className?: string }> = ({ className = '' }) => {
   const [isPlaying, setIsPlaying] = useState(false);

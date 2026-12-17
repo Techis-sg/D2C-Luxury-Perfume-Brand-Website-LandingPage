@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, ArrowRight, ShieldCheck, Droplet, Compass, Star, ShoppingBag } from 'lucide-react';
+import { IconSparkles as Sparkles, IconArrowRight as ArrowRight, IconShieldCheck as ShieldCheck, IconDroplet as Droplet, IconCompass as Compass, IconStar as Star, IconShoppingBag as ShoppingBag } from '@tabler/icons-react';
 import { InteractiveBottle3D } from './InteractiveBottle3D';
 
 interface FinalCTASectionProps {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Sparkles, ArrowRight, ArrowLeft, Check, Compass, ShieldCheck, Droplet, Clock, RotateCcw, ShoppingBag } from 'lucide-react';
+import { IconX as X, IconSparkles as Sparkles, IconArrowRight as ArrowRight, IconArrowLeft as ArrowLeft, IconCheck as Check, IconCompass as Compass, IconShieldCheck as ShieldCheck, IconDroplet as Droplet, IconClock as Clock, IconRotate as RotateCcw, IconShoppingBag as ShoppingBag } from '@tabler/icons-react';
 import confetti from 'canvas-confetti';
 import { QUIZ_QUESTIONS, ALL_FRAGRANCES } from '../data/fragranceData';
 import { FragranceProfile, QuizResult } from '../types';
